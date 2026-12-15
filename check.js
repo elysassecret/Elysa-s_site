@@ -73,7 +73,7 @@ var home = sources["index.html"];
   { label: "proof bar Junction", needle: "Junction" },
   { label: "capabilities section present", needle: "What we do" },
   { label: "team section present", needle: "Alexandru Zaitzev" },
-  { label: "work section present", needle: ">Work</h2>" },
+  { label: "work section present", needle: ">Hackathons &amp; Prototypes</h2>" },
   { label: "partner offer present", needle: "Paid prototypes" },
   { label: "Book a prototype CTA present", needle: "Book a prototype" },
   { label: "Partner with us CTA present", needle: "Partner with us" },

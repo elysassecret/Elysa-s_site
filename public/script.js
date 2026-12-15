@@ -769,8 +769,6 @@
     var viewport = document.querySelector('[data-slot="topic-viewport"]');
     var track = document.querySelector('[data-slot="topic-track"]');
     var pill = document.querySelector('[data-slot="topic-pill"]');
-    var prevBtn = document.querySelector('[data-slot="topic-prev"]');
-    var nextBtn = document.querySelector('[data-slot="topic-next"]');
     var messageInput = document.getElementById("message");
     var nameInput = document.getElementById("name");
 
@@ -779,34 +777,17 @@
     var MAP = {
       partnership: {
         value: "Sponsorship & partnership",
-        placeholder: "Tell us about your company and how you'd like to partner with the team."
-      },
-      compute: {
-        value: "Compute funding",
-        placeholder: "Tell us about GPU credits, compute sponsorship, or hardware support."
-      },
-      projects: {
-        value: "Partner projects",
-        placeholder: "Tell us about the data, simulation, or computer vision project you have in mind."
-      },
-      travel: {
-        value: "Travel support",
-        placeholder: "Tell us about supporting our competition travel to upcoming Nordic and European events."
+        placeholder: "Tell us about compute, partner projects, travel support, or any other form of partnership."
       },
       prototype: {
-        value: "Paid prototype (2-4 weeks)",
-        placeholder: "Tell us what AI proof of concept you want built in 2 to 4 weeks."
+        value: "Sponsorship & partnership",
+        placeholder: "Tell us what prototype you want built in 2 to 4 weeks."
       }
     };
 
     var PLACEHOLDER_BY_VALUE = {
       "Sponsorship & partnership": MAP.partnership.placeholder,
-      "Compute funding": MAP.compute.placeholder,
-      "Partner projects": MAP.projects.placeholder,
-      "Travel support": MAP.travel.placeholder,
-      "Paid prototype (2-4 weeks)": MAP.prototype.placeholder,
-      "Talent / recruiting": "Tell us about the student worker role, internship, or engineering team.",
-      "General inquiry": "What are you working on?"
+      "Other": "What are you working on?"
     };
 
     var activeIndex = 0;
@@ -822,17 +803,13 @@
       rail.classList.toggle("is-can-right", maxScroll - left > 4);
     }
 
-    function syncArrows() {
-      if (prevBtn) prevBtn.disabled = activeIndex <= 0;
-      if (nextBtn) nextBtn.disabled = !options.length || activeIndex >= options.length - 1;
-    }
-
     function movePill(btn, instant) {
       if (!pill || !track || !btn || typeof btn.offsetLeft !== "number") return;
       if (track.classList) track.classList.add("has-pill");
       if (instant && pill.style) pill.style.transition = "none";
       pill.style.width = btn.offsetWidth + "px";
-      pill.style.transform = "translateX(" + btn.offsetLeft + "px)";
+      pill.style.height = btn.offsetHeight + "px";
+      pill.style.transform = "translate3d(" + btn.offsetLeft + "px," + (btn.offsetTop || 0) + "px,0)";
       if (instant && pill.style) {
         void pill.offsetWidth;
         pill.style.transition = "";
@@ -910,13 +887,13 @@
         btn.setAttribute("aria-checked", String(i === clamped));
       });
       if (select) select.value = val;
-      if (messageInput && PLACEHOLDER_BY_VALUE[val]) {
-        messageInput.setAttribute("placeholder", PLACEHOLDER_BY_VALUE[val]);
+      var nextPlaceholder = opts.placeholder || PLACEHOLDER_BY_VALUE[val];
+      if (messageInput && nextPlaceholder) {
+        messageInput.setAttribute("placeholder", nextPlaceholder);
       }
 
       movePill(chosen, !!opts.instant);
       centerOption(chosen, !!opts.instant);
-      syncArrows();
 
       if (opts.highlight) triggerHighlight();
     }
@@ -946,18 +923,6 @@
           selectByIndex(activeIndex - 1);
           if (options[activeIndex]) options[activeIndex].focus();
         }
-      });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        selectByIndex(activeIndex - 1);
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        selectByIndex(activeIndex + 1);
       });
     }
 
@@ -998,12 +963,12 @@
         /* Animate the horizontal rail right as the smooth scroll lands on #contact
            so the visitor watches the active emerald pill glide to the chosen topic. */
         if (REDUCED || !options.length) {
-          selectByIndex(targetIdx, { highlight: true, instant: true });
+          selectByIndex(targetIdx, { highlight: true, instant: true, placeholder: cfg.placeholder });
           return;
         }
 
         arrivalTimer = window.setTimeout(function () {
-          selectByIndex(targetIdx, { highlight: true });
+          selectByIndex(targetIdx, { highlight: true, placeholder: cfg.placeholder });
           if (nameInput) {
             try { nameInput.focus({ preventScroll: true }); } catch (e) {}
           }

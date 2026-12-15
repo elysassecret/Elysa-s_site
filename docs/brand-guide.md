@@ -10,13 +10,13 @@
 
 ## 1. Brand Positioning & Story
 
-**Elysa's Secret** is an applied AI research and engineering team based in Vejle, Denmark. Born out of competition performance—1st place in Denmark and 2nd overall in the Nordic AI Cup 2026, 1st / 239 at HyperBloom, 5-USV swarm engineering at EDTH Copenhagen, and podium finishes at Junction 2026—the team builds machine learning systems, multi-agent simulations, and fixed-price AI prototypes (2–4 weeks) for industry partners.
+**Elysa's Secret** is an applied AI research and engineering team based in Vejle, Denmark. Born out of competition performance—1st place in Denmark and 2nd overall in the Nordic AI Cup 2026, 1st / 239 at HyperBloom, 5-USV swarm engineering at EDTH Copenhagen, and podium finishes at Junction 2026—the team builds machine learning systems, multi-agent simulations, and hackathon & partner software.
 
 ### Core Pillars
-- **Applied AI Research:** Speech, NLP, and model ensembles evaluated on deterministic harnesses.
-- **Competitions:** Representing Denmark across Nordic and European AI benchmarks.
-- **Partner Projects:** Data pipelines, physics and agent simulations, and computer vision.
-- **Fast Prototypes:** Working AI proofs of concept delivered in 2 to 4 weeks.
+- **Hackathons & Competitions:** Representing Denmark across Nordic and European AI benchmarks and 48-hour builds.
+- **Applied ML Research:** Speech, NLP, and model ensembles evaluated on deterministic harnesses.
+- **Simulation & Systems:** Multi-agent coordination, physics simulations, and real-time operator tooling.
+- **Partner Engineering:** Data pipelines, computer vision, and focused software builds with industry teams.
 
 ### Brand Personality
 - **Technical & Grounded:** Engineering-first, verifiable, and allergic to hype.
@@ -125,7 +125,7 @@ Three Google Fonts work together to balance architectural display presence, tech
   2. **Proof Bridge** (elevated overlapping card)
   3. **What We Do** (`--bg` white)
   4. **The Team** (`--surface-cool` stone sheet)
-  5. **Work Theater** (`--obsidian` dark sheet)
+  5. **Hackathons & Prototypes** (`--obsidian` dark sheet)
   6. **Partner Offer** (`--fox` Signal Green statement sheet)
   7. **Contact** (`--bg` white sheet)
 
